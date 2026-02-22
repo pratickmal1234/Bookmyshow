@@ -75,7 +75,8 @@ export const UserLogin = () => {
     );
 
 
-    if (res.data.success) {
+    if (res.status===200) {
+        localStorage.removeItem("user");
 
       // 🔥 IMPORTANT
       localStorage.setItem(
@@ -83,17 +84,16 @@ export const UserLogin = () => {
         JSON.stringify(res.data.user)
       );
 
-      localStorage.setItem(
-        "accessToken",
-        res.data.accessToken
-      );
+     
+ console.log(res.data.user);
 
+        alert(res.data.message);
 
       navigate("/user/home");
     }
 
   } catch (error) {
-    console.log(error.response?.data);
+    // console.log(error.response?.data);
     alert(error.response?.data?.message || "Login failed");
   } finally {
     setLoading(false);

@@ -5,6 +5,7 @@ import userSchema from "../../model/user/userSchema.js"
 import scissonSchema from "../../model/user/scissonSchema.js"
 import { sendMail } from "../../sendEmail/sendMail.js"
 import { otpSent } from "../../sendEmail/otpSend.js"
+import reviewSchema from "../../model/user/reviewSchema.js"
 
 
 
@@ -288,6 +289,40 @@ export const resetPassword = async (req, res) => {
 
     res.json({ message: "Password reset successful" });
 };
+
+
+
+export const createReview = async (req, res) => {
+  try {
+    const { movieId, rating, comment } = req.body;
+
+    const review = new reviewSchema({
+      user: req.userId,
+      movie: movieId,
+      rating,
+      comment,
+    });
+
+    await review.save();
+
+    res.status(201).json({ success: true, review });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getReviews = async (req, res) => {
+  try {
+    const reviews = await reviewSchema.find({ movie: req.params.movieId })
+      .populate("user", "name");
+
+    res.json({ success: true, reviews });
+  } catch (error) {
+    res.status(500).json({ success: false });
+  }
+};
+
+
 
 
 

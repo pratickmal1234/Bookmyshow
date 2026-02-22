@@ -9,7 +9,7 @@ import paymentSchema from "../../model/user/paymentSchema.js";
  */
 export const makePayment = async (req, res) => {
     try {
-        const { bookingId } = req.body;
+       const { bookingId, paymentMethod } = req.body;
         // console.log(bookingId);
 
 
@@ -50,14 +50,14 @@ export const makePayment = async (req, res) => {
         }
 
         // 4️⃣ CREATE PAYMENT
-        const payment = await paymentSchema.create({
-            bookingId,
-            userId: req.userId,
-            amount: booking.totalAmount,
-            transactionId: "TXN" + Date.now(),
-            paymentMethod: "fake",
-            paymentStatus: "success"
-        });
+      const payment = await paymentSchema.create({
+    bookingId,
+    userId: req.userId,
+    amount: booking.totalAmount,
+    transactionId: "TXN" + Date.now(),
+    paymentMethod: paymentMethod || "fake",
+    paymentStatus: "success"
+});
 
         // 5️⃣ UPDATE BOOKING STATUS
         booking.paymentStatus = "success";

@@ -160,6 +160,7 @@ import React from "react";
 import { FiSearch } from "react-icons/fi";
 import { MdEventSeat } from "react-icons/md";
 import { RiSecurePaymentLine } from "react-icons/ri";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
@@ -242,7 +243,7 @@ const Home = () => {
 
 
           <h1 className="text-5xl md:text-7xl font-bold mb-6 glow-text floating-animation">
-            Welcome to Cinema
+            Welcome to CineBook
           </h1>
 
           <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
@@ -251,9 +252,10 @@ const Home = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/user/show">
             <button className="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-4 rounded-full font-semibold hover:scale-105 transform transition-all duration-300 shadow-lg">
               Explore Shows
-            </button>
+            </button></Link>
 
             <button className="border-2 border-white/30 px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all duration-300">
               What's Trending

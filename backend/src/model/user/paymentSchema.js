@@ -4,7 +4,7 @@ const paymentSchema = new mongoose.Schema({
 
     bookingId:{
         type: mongoose.Schema.Types.ObjectId,
-        ref:"bookingTicket",
+        ref:"bookingticket",
         required:true
     },
 

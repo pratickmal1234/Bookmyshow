@@ -50,7 +50,7 @@ const UserNavbar = () => {
                 +
               </div>
               <span className="text-xl font-bold text-white tracking-wide group-hover:tracking-wider transition-all duration-300">
-                BookMyShow
+                CineBook
               </span>
             </Link>
 

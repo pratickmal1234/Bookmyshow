@@ -45,7 +45,7 @@ export const fetchShows = createAsyncThunk(
     try {
       const { page = 1, limit = 6, search = "", sort = "showTime", order = "desc" } = params || {};
 
-      const res = await api.get("/user/show", {
+      const res = await api.get("/user/getShow", {
         params: { page, limit, search, sort, order },
       });
 
@@ -61,9 +61,12 @@ export const fetchShows = createAsyncThunk(
 // ✅ MAKE PAYMENT
 export const makePayment = createAsyncThunk(
   "payment/make",
-  async (bookingId, thunkAPI) => {
+  async ({ bookingId, paymentMethod }, thunkAPI) => {
     try {
-      const res = await api.post("/user/makePayment", { bookingId });
+      const res = await api.post("/user/makePayment", {
+        bookingId,
+        paymentMethod,
+      });
       return res.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data);
@@ -178,12 +181,19 @@ const userSlice = createSlice({
       //   state.loading = false;
       //   state.shows = action.payload;
       // })
+      // .addCase(fetchShows.fulfilled, (state, action) => {
+      //   state.loading = false;
+      //   state.shows = action.payload.data;
+      //   state.totalPages = action.payload.totalPages;
+      //   state.currentPage = action.payload.currentPage;
+      // })
       .addCase(fetchShows.fulfilled, (state, action) => {
-        state.loading = false;
-        state.shows = action.payload.data;
-        state.totalPages = action.payload.totalPages;
-        state.currentPage = action.payload.currentPage;
-      })
+  state.loading = false;
+  state.shows = action.payload?.data || [];
+  state.totalPages = action.payload?.totalPages || 1;
+  state.currentPage = action.payload?.currentPage || 1;
+})
+
 
       .addCase(fetchShows.rejected, (state, action) => {
         state.loading = false;

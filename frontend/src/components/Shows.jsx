@@ -244,6 +244,17 @@ const Shows = () => {
     dispatch(getFavourites());
   }, [dispatch, page, debouncedSearch, sort, order]);
 
+  // shows load
+// useEffect(() => {
+//   dispatch(fetchShows({ page, search: debouncedSearch, sort, order }));
+// }, [dispatch, page, debouncedSearch, sort, order]);
+
+// // favourites load only once
+// useEffect(() => {
+//   dispatch(getFavourites());
+// }, [dispatch]);
+
+
   const handleFavourite = (showId) => {
     dispatch(toggleFavourite(showId));
   };
@@ -318,7 +329,7 @@ const Shows = () => {
 
         {/* SHOW CARDS */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {shows.map((show) => {
+          {shows?.map((show) => {
             const isFav = favourites?.includes(show._id);
 
             return (
@@ -359,6 +370,9 @@ const Shows = () => {
 
                 <div className="p-6 space-y-4 text-gray-200">
                   <div>
+                    <p className="text-sm text-gray-200">
+                        {show.movieId?.description}
+                      </p>
                     <p className="font-semibold text-white text-lg">
                       🎭 {show.theatreId?.name}
                     </p>

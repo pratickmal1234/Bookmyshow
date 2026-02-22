@@ -121,46 +121,6 @@ export const getAllBookings = async (req, res) => {
 
 
 
-// // ✅ CANCEL BOOKING
-// export const cancelBooking = async (req, res) => {
-//     try {
-
-//         const { bookingId } = req.params;
-
-//         // before deleting booking
-//         const show = await showSchema.findById(booking.showId);
-
-//         show.bookedSeats = show.bookedSeats.filter(
-//             seat => !booking.seats.includes(seat)
-//         );
-
-//         await show.save();
-
-
-//         const booking = await bookingSchema.findOneAndDelete({
-//             _id: bookingId,
-//             userId: req.userId // 🔥 ownership check
-//         });
-
-//         if (!booking) {
-//             return res.status(404).json({
-//                 success: false,
-//                 message: "Booking not found or unauthorized"
-//             })
-//         }
-
-//         return res.status(200).json({
-//             success: true,
-//             message: "Booking cancelled"
-//         })
-
-//     } catch (error) {
-//         return res.status(500).json({
-//             success: false,
-//             message: error.message
-//         })
-//     }
-// };
 
 // ✅ CANCEL BOOKING
 export const cancelBooking = async (req, res) => {
