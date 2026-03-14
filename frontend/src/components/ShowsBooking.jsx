@@ -46,7 +46,7 @@ const MyBookings = () => {
         <div className="max-w-6xl mx-auto">
 
           <h1 className="text-3xl font-bold mb-8 text-white">
-            🎟 My Bookings
+             My Bookings
           </h1>
 
           {myBookings.length === 0 ? (
@@ -71,11 +71,11 @@ const MyBookings = () => {
                     </h2>
 
                     <p className="mt-3 text-gray-300">
-                      🎭 {booking.showId?.theatreId?.name}
+                       {booking.showId?.theatreId?.name}
                     </p>
 
                     <p className="text-gray-400">
-                      📍 {booking.showId?.theatreId?.location}
+                       {booking.showId?.theatreId?.location}
                     </p>
 
                     <p className="mt-3 text-gray-300">
@@ -83,7 +83,7 @@ const MyBookings = () => {
                     </p>
 
                     <p className="mt-2 text-sm text-gray-400">
-                      ⏰ {new Date(booking.showId?.showTime).toLocaleString()}
+                       {new Date(booking.showId?.showTime).toLocaleString()}
                     </p>
 
                     <div className="border border-white/20 my-4"></div>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 export const UserLogin = () => {
 
@@ -85,16 +86,16 @@ export const UserLogin = () => {
       );
 
      
- console.log(res.data.user);
+//  console.log(res.data.user);
 
-        alert(res.data.message);
+        toast.success(res.data.message);
 
       navigate("/user/home");
     }
 
   } catch (error) {
     // console.log(error.response?.data);
-    alert(error.response?.data?.message || "Login failed");
+    toast.error(error.response?.data?.message || "Login failed");
   } finally {
     setLoading(false);
   }

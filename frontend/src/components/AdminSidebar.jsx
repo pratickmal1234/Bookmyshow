@@ -83,7 +83,7 @@ export default function AdminSidebar({ open, setOpen }) {
         {/* Logo Section */}
         <div className="px-6 py-6 border-b border-white/20">
           <h1 className="text-2xl font-bold tracking-wide flex items-center gap-2">
-            🎬 <span>Admin Panel</span>
+             <span>Admin Panel</span>
           </h1>
           <p className="text-sm text-white/70 mt-1">
             Movie Management System

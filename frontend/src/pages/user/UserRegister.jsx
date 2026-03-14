@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 const UserRegister = () => {
 
@@ -34,17 +35,17 @@ const UserRegister = () => {
         formData,
         { withCredentials: true }
       );
-      console.log(res);
+      // console.log(res);
       
 
-      alert(res.data.message);
+      toast.success(res.data.message);
 
       // 👉 redirect to login
       navigate("/user/login");
 
     } catch (error) {
 
-      alert(
+      toast.error(
         error.response?.data?.message || "Registration failed"
       );
 

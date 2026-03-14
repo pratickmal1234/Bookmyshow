@@ -27,18 +27,7 @@ const initialState = {
 
 };
 
-// ✅ FETCH SHOWS
-// export const fetchShows = createAsyncThunk(
-//   "shows/getAll",
-//   async (_, thunkAPI) => {
-//     try {
-//       const res = await api.get("/user/getShow");
-//       return res.data.show;
-//     } catch (error) {
-//       return thunkAPI.rejectWithValue(error.response?.data);
-//     }
-//   }
-// );
+
 export const fetchShows = createAsyncThunk(
   "shows/getAll",
   async (params, thunkAPI) => {
@@ -177,22 +166,12 @@ const userSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      // .addCase(fetchShows.fulfilled, (state, action) => {
-      //   state.loading = false;
-      //   state.shows = action.payload;
-      // })
-      // .addCase(fetchShows.fulfilled, (state, action) => {
-      //   state.loading = false;
-      //   state.shows = action.payload.data;
-      //   state.totalPages = action.payload.totalPages;
-      //   state.currentPage = action.payload.currentPage;
-      // })
       .addCase(fetchShows.fulfilled, (state, action) => {
-  state.loading = false;
-  state.shows = action.payload?.data || [];
-  state.totalPages = action.payload?.totalPages || 1;
-  state.currentPage = action.payload?.currentPage || 1;
-})
+        state.loading = false;
+        state.shows = action.payload?.data || [];
+        state.totalPages = action.payload?.totalPages || 1;
+        state.currentPage = action.payload?.currentPage || 1;
+      })
 
 
       .addCase(fetchShows.rejected, (state, action) => {
@@ -201,30 +180,20 @@ const userSlice = createSlice({
       })
 
       // PAYMENT
-      .addCase(makePayment.pending, (state) => {
-        state.loading = true;
-      })
+      
       .addCase(makePayment.fulfilled, (state) => {
         state.loading = false;
         state.paymentSuccess = true;
       })
-      .addCase(makePayment.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+      
 
       // SINGLE SHOW
-      .addCase(fetchSingleShow.pending, (state) => {
-        state.loading = true;
-      })
+     
       .addCase(fetchSingleShow.fulfilled, (state, action) => {
         state.loading = false;
         state.singleShow = action.payload;
       })
-      .addCase(fetchSingleShow.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+      
 
       // CREATE BOOKING
       .addCase(createBooking.pending, (state) => {

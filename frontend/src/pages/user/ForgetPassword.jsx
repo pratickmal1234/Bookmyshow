@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import api from "../../api";
+import toast from "react-hot-toast";
 
 const ForgetPassword = () => {
   const [step, setStep] = useState(1);
@@ -14,11 +15,11 @@ const ForgetPassword = () => {
     try {
       const res = await api.post("/user/forgotPassword", { email });
 
-      alert(res.data.message);
+      toast.success(res.data.message);
       setStep(2);
 
     } catch (err) {
-      alert(err.response?.data?.message || "Error sending OTP");
+      toast.error(err.response?.data?.message || "Error sending OTP");
     }
   };
 
@@ -28,11 +29,11 @@ const ForgetPassword = () => {
     try {
       const res = await api.post("/user/verifyOtp", { otp });
 
-      alert(res.data.message);
+      toast.success(res.data.message);
       setStep(3);
 
     } catch (err) {
-      alert(err.response?.data?.message || "Invalid OTP");
+      toast.error(err.response?.data?.message || "Invalid OTP");
     }
   };
 
@@ -42,13 +43,13 @@ const ForgetPassword = () => {
     try {
       const res = await api.post("/user/resetPassword", { password });
 
-      alert(res.data.message);
+      toast.success(res.data.message);
 
       // 🔥 redirect to login
       window.location.href = "/user/login";
 
     } catch (err) {
-      alert(err.response?.data?.message || "Failed to reset password");
+      toast.error(err.response?.data?.message || "Failed to reset password");
     }
   };
 

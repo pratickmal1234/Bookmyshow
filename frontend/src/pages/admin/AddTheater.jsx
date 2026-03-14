@@ -4,6 +4,7 @@ import { FaBars, FaTheaterMasks } from "react-icons/fa";
 import AdminSidebar from "../../components/AdminSidebar";
 import TheatreListPage from "./TheatreListPage";
 import { addTheatre } from "../../components/features/adminSlice";
+import toast from "react-hot-toast";
 
 export default function AddTheatre() {
   const [open, setOpen] = useState(false);
@@ -28,10 +29,11 @@ export default function AddTheatre() {
     const result = await dispatch(addTheatre(formData));
 
     if (result.meta.requestStatus === "fulfilled") {
-      alert("Theatre added successfully");
+      toast.success("Theatre added successfully");
       setFormData({ name: "", location: "", totalScreen: "" });
     } else {
-      alert("Failed to add theatre");
+       toast.error(result.payload.errors);
+      
     }
   };
 
@@ -97,7 +99,7 @@ export default function AddTheatre() {
                 type="submit"
                 className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold transition hover:scale-[1.02]"
               >
-                Add Theatre 🎭
+                Add Theatre 
               </button>
             </div>
           </form>

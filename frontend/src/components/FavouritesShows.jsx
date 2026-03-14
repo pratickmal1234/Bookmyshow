@@ -35,7 +35,7 @@ const FavouritesShows = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-indigo-950 px-6 py-12 text-white">
       <h1 className="text-3xl md:text-4xl font-bold mb-10">
-        ❤️ My Favourite Shows
+         My Favourite Shows
       </h1>
 
       {favouriteShows.length === 0 ? (
@@ -87,17 +87,17 @@ const FavouritesShows = () => {
                 <div className="p-6 space-y-4 text-gray-200">
                   <div>
                     <p className="font-semibold text-white text-lg">
-                      🎭 {show.theatreId?.name}
+                       {show.theatreId?.name}
                     </p>
                     <p className="text-gray-400 text-sm">
-                      📍 {show.theatreId?.location}
+                       {show.theatreId?.location}
                     </p>
                   </div>
 
                   <div className="flex justify-between text-sm text-gray-400">
-                    <span>🖥 {show.screenId?.name}</span>
+                    <span> {show.screenId?.name}</span>
                     <span>
-                      ⏰ {new Date(show.showTime).toLocaleString()}
+                       {new Date(show.showTime).toLocaleString()}
                     </span>
                   </div>
 
@@ -110,7 +110,7 @@ const FavouritesShows = () => {
                       onClick={() => navigate(`/select-seats/${show._id}`)}
                       className="px-6 py-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold shadow-md hover:scale-105 transition"
                     >
-                      🎟 Book Now
+                      Book Now
                     </button>
                   </div>
                 </div>

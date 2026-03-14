@@ -115,7 +115,7 @@ export const updateScreen = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Screen updated successfully ✅",
+      message: "Screen updated successfully ",
       screen
     });
 
@@ -127,32 +127,3 @@ export const updateScreen = async (req, res) => {
   }
 };
 
-
-// export const UpdateScreen = async (req, res) => {
-//   try {
-//     const { id } = req.params
-//     const { name, totalSeats } = req.body
-//     const screen = await screenSchema.findById(id)
-//     screen.name = name
-//     screen.totalSeats = totalSeats
-//     await screen.save()
-
-//     if (screen) {
-//       return res.status(200).json({
-//         success: true,
-//         message: "screen updated successfully",
-//         screen
-//       })
-//     } else {
-//       return res.status(400).json({
-//         success: false,
-//         message: "screen not updated"
-//       })
-//     }
-//   } catch (error) {
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message
-//     })
-//   }
-// }

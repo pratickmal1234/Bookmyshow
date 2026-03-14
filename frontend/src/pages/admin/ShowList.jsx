@@ -23,7 +23,7 @@ export default function ShowList() {
       {/* Header */}
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-          🎬 Show Schedule
+          Show Schedule
         </h2>
 
         <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 py-2 rounded-full shadow-lg text-sm font-semibold">
@@ -43,7 +43,7 @@ export default function ShowList() {
             {/* Cinematic Top Banner */}
             <div className="h-32 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 relative flex items-end p-6">
               <h3 className="text-white text-xl font-bold tracking-wide">
-                🎬 {s.movieId?.title}
+                 {s.movieId?.title}
               </h3>
             </div>
 
@@ -52,19 +52,19 @@ export default function ShowList() {
 
               {/* Theatre */}
               <div className="flex justify-between text-sm text-gray-700">
-                <span className="font-semibold text-gray-900">🏢 Theatre</span>
+                <span className="font-semibold text-gray-900">Theatre</span>
                 <span>{s.theatreId?.name}</span>
               </div>
 
               {/* Screen */}
               <div className="flex justify-between text-sm text-gray-700">
-                <span className="font-semibold text-gray-900">🖥 Screen</span>
+                <span className="font-semibold text-gray-900"> Screen</span>
                 <span>{s.screenId?.name}</span>
               </div>
 
               {/* Time */}
               <div className="flex justify-between text-sm text-gray-700">
-                <span className="font-semibold text-gray-900">⏰ Show Time</span>
+                <span className="font-semibold text-gray-900"> Show Time</span>
                 <span className="text-right">
                   {new Date(s.showTime).toLocaleString()}
                 </span>
@@ -72,7 +72,7 @@ export default function ShowList() {
 
               {/* Price */}
               <div className="flex justify-between items-center pt-4 border-t">
-                <span className="font-semibold text-gray-900">💰 Ticket Price</span>
+                <span className="font-semibold text-gray-900"> Ticket Price</span>
                 <span className="text-lg font-bold text-indigo-600">
                   ₹{s.price}
                 </span>
@@ -84,7 +84,7 @@ export default function ShowList() {
   onClick={() => navigate(`/admin/edit-show/${s._id}`)}
   className="px-5 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-sm font-semibold shadow-md hover:shadow-xl transition transform hover:scale-105"
 >
-  ✏️ Edit
+   Edit
 </button>
 
 
@@ -95,7 +95,7 @@ export default function ShowList() {
                   }}
                   className="px-5 py-2 rounded-full bg-red-500/90 text-white text-sm font-semibold shadow-md hover:bg-red-600 transition transform hover:scale-105"
                 >
-                  🗑 Delete
+                   Delete
                 </button>
               </div>
 
@@ -106,7 +106,7 @@ export default function ShowList() {
 
         {shows?.length === 0 && (
           <div className="col-span-full text-center text-gray-400 text-lg mt-10">
-            🎥 No shows available
+             No shows available
           </div>
         )}
 

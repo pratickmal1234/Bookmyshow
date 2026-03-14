@@ -130,7 +130,7 @@ export const updateShow = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Show updated successfully ✅",
+      message: "Show updated successfully ",
       show
     });
 
@@ -161,7 +161,7 @@ export const DeleteShow = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Show deleted successfully ✅"
+      message: "Show deleted successfully "
     });
 
   } catch (error) {

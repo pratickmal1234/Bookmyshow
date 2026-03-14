@@ -111,6 +111,7 @@ import React, { useState, useEffect } from "react";
 import api from "../api";
 import { useNavigate } from "react-router-dom";
 import LogoutConfirmModal from "./LogoutConfirmModal ";
+import toast from "react-hot-toast";
 
 const ProfileModal = ({ isOpen, onClose, currentUser, refreshUser }) => {
   const [image, setImage] = useState(null);
@@ -119,7 +120,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, refreshUser }) => {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const navigate = useNavigate();
 
-  // ✅ IMPORTANT FIX
+  // IMPORTANT FIX
   useEffect(() => {
     if (currentUser?.profilePic) {
       setPreview(`http://localhost:8008${currentUser.profilePic}`);
@@ -128,23 +129,43 @@ const ProfileModal = ({ isOpen, onClose, currentUser, refreshUser }) => {
 
   if (!isOpen) return null;
 
-  const handleUpload = async () => {
-    if (!image) return alert("Select image");
+//   const handleUpload = async () => {
+//     if (!image) return alert("Select image");
 
-    const formData = new FormData();
-    formData.append("profilePic", image);
+//     const formData = new FormData();
+//     formData.append("profilePic", image);
 
-    try {
-      const res = await api.put("/user/updateProfilePic", formData);
+//     try {
+//       const res = await api.put("/user/updateProfilePic", formData);
 
-      refreshUser(res.data.user); // update navbar
-      setPreview(`http://localhost:8008${res.data.user.profilePic}`); // 🔥 instantly update modal preview
-      setImage(null);
- onClose();
-    } catch {
-      alert("Upload failed");
-    }
-  };
+//       refreshUser(res.data.user); // update navbar
+//       setPreview(`http://localhost:8008${res.data.user.profilePic}`); //  instantly update modal preview
+//       setImage(null);
+//  onClose();
+//     } catch {
+//       toast.error("Upload failed");
+//     }
+//   };
+const handleUpload = async () => {
+  if (!image) return alert("Select image");
+
+  const formData = new FormData();
+  formData.append("profilePic", image);
+
+  try {
+    const res = await api.put("/user/updateProfilePic", formData);
+
+    refreshUser(res.data.user);
+
+    setPreview(`http://localhost:8008${res.data.user.profilePic}`);
+
+    setImage(null);
+    onClose();
+
+  } catch {
+    toast.error("Upload failed");
+  }
+};
 
   const handleLogout = async () => {
     try {
@@ -152,7 +173,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, refreshUser }) => {
       localStorage.removeItem("user");
       navigate("/user/login");
     } catch (error) {
-      alert("Logout failed");
+      toast.error("Logout failed");
     }
   };
 
@@ -171,7 +192,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, refreshUser }) => {
             className="w-28 h-28 rounded-full object-cover border-4 border-indigo-500"
           />
         </div>
-
+{/* 
         <input
           type="file"
           accept="image/*"
@@ -180,7 +201,16 @@ const ProfileModal = ({ isOpen, onClose, currentUser, refreshUser }) => {
             setPreview(URL.createObjectURL(e.target.files[0]));
           }}
           className="mb-4"
-        />
+        /> */}
+
+        <input
+  type="file"
+  accept="image/*"
+  onChange={(e) => {
+    setImage(e.target.files[0]); // only store image
+  }}
+  className="mb-4"
+/>
 
         <div className="flex gap-3 justify-center">
           <button

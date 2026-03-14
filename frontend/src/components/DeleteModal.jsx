@@ -15,7 +15,7 @@ export default function DeleteModal({
       <div className="bg-white rounded-2xl p-8 w-[90%] max-w-md shadow-2xl text-center animate-fadeIn">
 
         <h3 className="text-2xl font-bold text-gray-800 mb-4">
-          ⚠️ {title}
+           {title}
         </h3>
 
         <p className="text-gray-600 mb-8">

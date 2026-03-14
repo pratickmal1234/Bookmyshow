@@ -383,218 +383,133 @@ const adminSlice = createSlice({
     builder
 
       // FETCH
-      .addCase(fetchTheatres.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(fetchTheatres.fulfilled, (state, action) => {
         state.loading = false;
         state.theatres = action.payload;
       })
-      .addCase(fetchTheatres.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
       // ADD
-      .addCase(addTheatre.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(addTheatre.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(addTheatre.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
 
       // ================= DELETE THEATRE =================
 
-      .addCase(deleteTheatre.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(deleteTheatre.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(deleteTheatre.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
-      .addCase(updateTheatre.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(updateTheatre.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(updateTheatre.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
 
 
 
       // ================= MOVIE =================
 
-      .addCase(fetchMovies.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(fetchMovies.fulfilled, (state, action) => {
         state.loading = false;
         state.movies = action.payload;
       })
-      .addCase(fetchMovies.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
-      .addCase(addMovie.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(addMovie.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(addMovie.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
       // ================= DELETE MOVIE =================
 
-      .addCase(deleteMovie.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(deleteMovie.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(deleteMovie.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
-      .addCase(updateMovie.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(updateMovie.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(updateMovie.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
 
       // ================= SCREEN =================
 
-      .addCase(fetchScreens.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(fetchScreens.fulfilled, (state, action) => {
         state.loading = false;
         state.screens = action.payload;
       })
-      .addCase(fetchScreens.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
-      .addCase(addScreen.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(addScreen.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(addScreen.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
       // ================= DELETE SCREEN =================
 
-      .addCase(deleteScreen.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(deleteScreen.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(deleteScreen.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
 
-      .addCase(updateScreen.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(updateScreen.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(updateScreen.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+
 
 
       // ================= SHOW =================
 
-      .addCase(fetchShows.pending, (state) => {
-        state.loading = true;
-      })
+
       .addCase(fetchShows.fulfilled, (state, action) => {
         state.loading = false;
         state.shows = action.payload;   // ✅ IMPORTANT
       })
-      .addCase(fetchShows.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
-      .addCase(addShow.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(addShow.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(addShow.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
-      .addCase(deleteShow.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(deleteShow.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(deleteShow.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
 
-      .addCase(updateShow.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(updateShow.fulfilled, (state) => {
         state.loading = false;
       })
-      .addCase(updateShow.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
 
 
-      .addCase(getAllBookings.pending, (state) => {
-        state.loading = true;
-      })
+
+
       .addCase(getAllBookings.fulfilled, (state, action) => {
         state.loading = false;
         state.bookings = action.payload;
       })
-      .addCase(getAllBookings.rejected, (state) => {
-        state.loading = false;
-      });
 
   },
 });

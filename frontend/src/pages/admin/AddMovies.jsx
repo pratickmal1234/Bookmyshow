@@ -5,6 +5,7 @@ import AdminSidebar from "../../components/AdminSidebar";
 import { useDispatch } from "react-redux";
 import { addMovie } from "../../components/features/adminSlice";
 import ShowMovieList from "./ShowMovieList";
+import toast from "react-hot-toast";
 
 export default function AddMovies() {
   const [open, setOpen] = useState(false);
@@ -44,7 +45,7 @@ const handleSubmit = async (e) => {
   const result = await dispatch(addMovie(data));
 
   if (result.meta.requestStatus === "fulfilled") {
-    alert("Movie added successfully");
+    toast.success("Movie added successfully")
 
     setFormData({
       title: "",
@@ -56,7 +57,11 @@ const handleSubmit = async (e) => {
       poster: "",
     });
   } else {
-    alert("Failed to add movie");
+//  toast.error("Failed to add movie");
+console.log(result);
+
+ toast.error(result.payload.errors);
+
   }
 };
 
@@ -195,7 +200,7 @@ const handleSubmit = async (e) => {
                 hover:scale-[1.02]
                 "
               >
-                Add Movie 🚀
+                Add Movie 
               </button>
             </div>
 

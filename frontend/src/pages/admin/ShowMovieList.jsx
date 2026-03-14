@@ -33,7 +33,7 @@ export default function ShowMovieList() {
       {/* Section Header */}
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-          🎬 Movie Collection
+           Movie Collection
         </h2>
 
         <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 py-2 rounded-full shadow-lg text-sm font-semibold">
@@ -69,7 +69,7 @@ export default function ShowMovieList() {
 
                 {/* Duration Badge */}
                 <span className="absolute top-4 right-4 bg-black/60 text-white text-xs px-3 py-1 rounded-full backdrop-blur-md">
-                  ⏳ {movie.duration}
+                   {movie.duration}
                 </span>
               </div>
             )}
@@ -87,8 +87,8 @@ export default function ShowMovieList() {
 
               {/* Info Row */}
               <div className="flex justify-between text-sm text-gray-500 pt-2 border-t">
-                <span>🌍 {movie.language}</span>
-                <span>📅 {movie.releaseDate}</span>
+                <span> {movie.language}</span>
+                <span> {movie.releaseDate}</span>
               </div>
 
               {/* Action Buttons */}
@@ -121,7 +121,7 @@ export default function ShowMovieList() {
 
       {movies?.length === 0 && (
         <div className="text-center mt-16 text-gray-400 text-lg">
-          🎥 No movies added yet.
+           No movies added yet.
         </div>
       )}
 

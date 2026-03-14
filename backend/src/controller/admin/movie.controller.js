@@ -34,7 +34,9 @@ export const addMovie = async (req, res) => {
       description,
       duration: Number(duration),
       language,
-      genre: genre ? [genre] : [],
+    //   genre: genre ? [genre] : [],
+     genre: genre ? genre.split(",").map((g) => g.trim()) : [],
+
       releaseDate,
       poster: imageUrl
     });

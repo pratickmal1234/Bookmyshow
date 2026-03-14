@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { FaBars, FaVideo } from "react-icons/fa";
 import AdminSidebar from "../../components/AdminSidebar";
 import { addScreen, fetchTheatres } from "../../components/features/adminSlice";
 import ShowScreenList from "./ShowScreenList";
+import toast from "react-hot-toast";
 
 
 export default function AddScreen() {
@@ -34,7 +36,7 @@ export default function AddScreen() {
     const result = await dispatch(addScreen(formData));
 
     if (result.meta.requestStatus === "fulfilled") {
-      alert("Screen Added Successfully");
+      toast.success("Screen Added Successfully");
 
       setFormData({
         theatreId: "",
@@ -42,18 +44,28 @@ export default function AddScreen() {
         totalSeats: "",
       });
     } else {
-      alert("Failed to add screen");
+       toast.error(result.payload.errors);
+      
     }
   };
 
   return (
     <div className="flex min-h-screen bg-gray-100">
+
+      {/* Mobile Button */}
+      <button
+        onClick={() => setOpen(true)}
+        className="lg:hidden fixed top-4 left-4 z-50 bg-indigo-600 text-white p-3 rounded-lg shadow"
+      >
+        <FaBars />
+      </button>
       <AdminSidebar open={open} setOpen={setOpen} />
 
       <main className="flex-1 p-4 md:p-10 lg:ml-64">
         <h1 className="text-3xl font-bold mb-8 text-gray-800">
           🎥 Add Screen
         </h1>
+
 
         {/* FORM */}
         <div className="bg-white p-8 rounded-2xl shadow-lg max-w-xl mb-12 border">

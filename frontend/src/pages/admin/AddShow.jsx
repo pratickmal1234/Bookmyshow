@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import ShowList from "./ShowList";
 import { addShow, fetchMovies, fetchScreens, fetchTheatres } from "../../components/features/adminSlice";
+import toast from "react-hot-toast";
 
 export default function AddShow() {
   const [open, setOpen] = useState(false);
@@ -38,7 +39,7 @@ export default function AddShow() {
     const result = await dispatch(addShow(formData));
 
     if (result.meta.requestStatus === "fulfilled") {
-      alert("Show added successfully");
+      toast.success("Show added successfully");
 
       setFormData({
         movieId: "",
@@ -48,7 +49,8 @@ export default function AddShow() {
         price: "",
       });
     } else {
-      alert("Failed to add show");
+ toast.error(result.payload.errors);
+
     }
   };
 
@@ -101,7 +103,7 @@ export default function AddShow() {
             <input type="number" name="price" placeholder="Ticket Price" value={formData.price} onChange={handleChange} className="p-3 border rounded-lg md:col-span-2" required />
 
             <button className="md:col-span-2 bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700">
-              Add Show 🎬
+              Add Show 
             </button>
 
           </form>

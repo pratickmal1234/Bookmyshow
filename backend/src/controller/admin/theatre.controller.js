@@ -130,35 +130,3 @@ export const updateTheatre = async (req, res) => {
 };
 
 
-// export const UpdateTheater = async (req, res) => {
-//     try {
-//         const { id } = req.params
-//         const { name, location, totalScreen } = req.body
-//         const theater = await theatreSchema.findById(id)
-//         theater.name = name
-//         theater.location = location
-//         theater.totalScreen = totalScreen
-//         await theater.save()
-//         if (theater) {
-//             return res.status(200).json({
-//                 success: true,
-//                 message: "theater updated successfully",
-//                 theater
-
-//             });
-//         } else {
-//             return res.status(400).json({
-//                 success: false,
-//                 message: "theater is not updated successfuly",
-
-//             });
-//         }
-
-//     } catch (error) {
-//         return res.status(500).json({
-//             success: false,
-//             message: error.message,
-
-//         });
-//     }
-// }

@@ -27,7 +27,7 @@ export default function ShowScreenList() {
       {/* Section Header */}
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-          🎥 Screen Collection
+           Screen Collection
         </h2>
 
         <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 py-2 rounded-full shadow-lg text-sm font-semibold">
@@ -48,7 +48,7 @@ export default function ShowScreenList() {
             <div className="h-28 bg-gradient-to-r from-indigo-600 to-purple-600 relative">
               <div className="absolute bottom-4 left-6 text-white">
                 <h3 className="text-xl font-bold tracking-wide">
-                  🎬 {screen.name}
+                   {screen.name}
                 </h3>
               </div>
             </div>
@@ -59,7 +59,7 @@ export default function ShowScreenList() {
               {/* Seats */}
               <div className="flex items-center justify-between text-gray-600 text-sm">
                 <span className="font-semibold text-gray-800">
-                  🎟 Total Seats
+                   Total Seats
                 </span>
                 <span className="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-semibold">
                   {screen.totalSeats}
@@ -69,7 +69,7 @@ export default function ShowScreenList() {
               {/* Theatre Info */}
               <div className="flex items-center justify-between text-gray-600 text-sm">
                 <span className="font-semibold text-gray-800">
-                  📍 Theatre
+                   Theatre
                 </span>
                 <span className="text-right">
                   {screen.theatreId?.name}
@@ -86,7 +86,7 @@ export default function ShowScreenList() {
                   onClick={() => navigate(`/admin/edit-screen/${screen._id}`)}
                   className="px-5 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-sm font-semibold shadow-md hover:shadow-xl transition transform hover:scale-105"
                 >
-                  ✏️ Edit
+                   Edit
                 </button>
 
 
@@ -97,7 +97,7 @@ export default function ShowScreenList() {
                   }}
                   className="px-5 py-2 rounded-full bg-red-500/90 text-white text-sm font-semibold shadow-md hover:bg-red-600 transition transform hover:scale-105"
                 >
-                  🗑 Delete
+                  Delete
                 </button>
 
 
@@ -110,7 +110,7 @@ export default function ShowScreenList() {
 
         {screens?.length === 0 && (
           <div className="col-span-full text-center text-gray-400 text-lg mt-10">
-            🎬 No screens available
+             No screens available
           </div>
         )}
 

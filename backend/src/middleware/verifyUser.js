@@ -6,7 +6,7 @@ import dotenv from "dotenv/config";
 export const verifyUser = async (req, res, next) => {
     try {
         const token = req.cookies.userToken;
-        console.log(token);
+        // console.log(token);
 
         if (!token) {
             return res.status(401).json({ message: "user not authenticated" });

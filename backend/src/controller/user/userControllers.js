@@ -1,11 +1,12 @@
 import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt"
+import fs from "fs";
+import path from "path";
 import dotenv from "dotenv/config"
 import userSchema from "../../model/user/userSchema.js"
 import scissonSchema from "../../model/user/scissonSchema.js"
 import { sendMail } from "../../sendEmail/sendMail.js"
 import { otpSent } from "../../sendEmail/otpSend.js"
-import reviewSchema from "../../model/user/reviewSchema.js"
 
 
 
@@ -152,47 +153,111 @@ export const Logout = async (req, res) => {
 
 
 
-// ✅ UPDATE PROFILE PIC
+// // ✅ UPDATE PROFILE PIC
+// export const updateProfilePic = async (req, res) => {
+//     try {
+
+//         if (!req.file) {
+//             return res.status(400).json({
+//                 success: false,
+//                 message: "No image uploaded",
+//             });
+//         }
+
+//         const allowedTypes = ["image/jpeg", "image/png", "image/svg+xml"];
+//         if (!allowedTypes.includes(req.file.mimetype)) {
+//             return res.status(400).json({
+//                 success: false,
+//                 message: "Invalid file type",
+//             });
+//         }
+
+//         // 🔥 IMPORTANT CHANGE
+//         const imageUrl = `/upload/${req.file.filename}`;
+
+//         const UpdatePic = await userSchema.findByIdAndUpdate(
+//             req.userId,
+//             { profilePic: imageUrl },
+//             { new: true }
+//         );
+
+//         res.status(200).json({
+//             success: true,
+//             message: "Profile picture updated",
+//             user: UpdatePic,
+//         });
+
+
+//     } catch (error) {
+//         res.status(500).json({
+//             success: false,
+//             message: error.message,
+//         });
+//     }
+// };
+
+
+
 export const updateProfilePic = async (req, res) => {
-    try {
+  try {
 
-        if (!req.file) {
-            return res.status(400).json({
-                success: false,
-                message: "No image uploaded",
-            });
-        }
-
-        const allowedTypes = ["image/jpeg", "image/png", "image/svg+xml"];
-        if (!allowedTypes.includes(req.file.mimetype)) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid file type",
-            });
-        }
-
-        // 🔥 IMPORTANT CHANGE
-        const imageUrl = `/upload/${req.file.filename}`;
-
-        const UpdatePic = await userSchema.findByIdAndUpdate(
-            req.userId,
-            { profilePic: imageUrl },
-            { new: true }
-        );
-
-        res.status(200).json({
-            success: true,
-            message: "Profile picture updated",
-            user: UpdatePic,
-        });
-
-
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message,
-        });
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "No image uploaded",
+      });
     }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/svg+xml"];
+
+    if (!allowedTypes.includes(req.file.mimetype)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid file type",
+      });
+    }
+
+    // user find
+    const user = await userSchema.findById(req.userId);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // 🔥 OLD IMAGE DELETE
+    if (user.profilePic) {
+      const oldImagePath = path.join("upload", path.basename(user.profilePic));
+
+      if (fs.existsSync(oldImagePath)) {
+        fs.unlinkSync(oldImagePath);
+      }
+    }
+
+    // NEW IMAGE URL
+    const imageUrl = `/upload/${req.file.filename}`;
+
+    // UPDATE USER
+    const UpdatePic = await userSchema.findByIdAndUpdate(
+      req.userId,
+      { profilePic: imageUrl },
+      { new: true }
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Profile picture updated",
+      user: UpdatePic,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
 
 
@@ -216,7 +281,7 @@ export const forgotPassword = async (req, res) => {
     try {
 
         const { email } = req.body;
-        console.log(email);
+        // console.log(email);
 
 
         const user = await userSchema.findOne({ email });
@@ -244,7 +309,7 @@ export const forgotPassword = async (req, res) => {
 
     } catch (error) {
 
-        console.log("FORGOT PASSWORD ERROR 👉", error);
+        // console.log("FORGOT PASSWORD ERROR 👉", error);
 
         res.status(500).json({
             message: error.message
@@ -289,42 +354,6 @@ export const resetPassword = async (req, res) => {
 
     res.json({ message: "Password reset successful" });
 };
-
-
-
-export const createReview = async (req, res) => {
-  try {
-    const { movieId, rating, comment } = req.body;
-
-    const review = new reviewSchema({
-      user: req.userId,
-      movie: movieId,
-      rating,
-      comment,
-    });
-
-    await review.save();
-
-    res.status(201).json({ success: true, review });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-};
-
-export const getReviews = async (req, res) => {
-  try {
-    const reviews = await reviewSchema.find({ movie: req.params.movieId })
-      .populate("user", "name");
-
-    res.json({ success: true, reviews });
-  } catch (error) {
-    res.status(500).json({ success: false });
-  }
-};
-
-
-
-
 
 
 

@@ -1,6 +1,6 @@
 import express from "express"
 import { loginSchema, registerSchema, validateUser } from "../Validation/UserValidation.js"
-import { AddFavourite, createReview, forgotPassword, GetFavourite, GetProfile, getReviews, login, Logout, Register, resetPassword, updateProfilePic, verifyOtp } from "../controller/user/userControllers.js"
+import { AddFavourite, forgotPassword, GetFavourite, GetProfile, login, Logout, Register, resetPassword, updateProfilePic, verifyOtp } from "../controller/user/userControllers.js"
 import { verifyUser } from "../middleware/verifyUser.js"
 import { verifyToken } from "../middleware/verifyToken.js"
 import { cancelBooking, createBooking, getMyBookings } from "../controller/user/booking.controller.js"
@@ -40,11 +40,10 @@ userRout.get("/myPayments", verifyUser, getUserPayments);
 userRout.post("/addFavourite/:showId",verifyUser,AddFavourite)
 userRout.get("/getFavourite",verifyUser,GetFavourite)
 
-userRout.get("/review/:movieId", verifyUser, getReviews);
 
-userRout.post("/createReview", verifyUser, createReview);
-// userRout.get("/review/:movieId", verifyUser, getReviews);
-// userRout.get("/reviewAll", );
+
+
+
 
 
 export default userRout

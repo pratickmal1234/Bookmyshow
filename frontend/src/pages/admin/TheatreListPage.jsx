@@ -27,7 +27,7 @@ export default function TheatreListPage() {
       {/* Section Header */}
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-          🎭 Theatre Collection
+           Theatre Collection
         </h2>
 
         <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-5 py-2 rounded-full shadow-lg text-sm font-semibold">
@@ -40,7 +40,7 @@ export default function TheatreListPage() {
 
         {theatres?.length === 0 ? (
           <div className="col-span-full text-center text-gray-400 text-lg mt-10">
-            🎬 No theatres found
+             No theatres found
           </div>
         ) : (
           theatres.map((t) => (
@@ -64,7 +64,7 @@ export default function TheatreListPage() {
                 {/* Location */}
                 <div className="flex items-center justify-between text-gray-600 text-sm">
                   <span className="font-semibold text-gray-800">
-                    📍 Location
+                     Location
                   </span>
                   <span className="text-right">
                     {t.location}
@@ -74,7 +74,7 @@ export default function TheatreListPage() {
                 {/* Screens */}
                 <div className="flex items-center justify-between text-gray-600 text-sm">
                   <span className="font-semibold text-gray-800">
-                    🎞 Screens
+                     Screens
                   </span>
                   <span className="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-semibold">
                     {t.totalScreen}
@@ -88,7 +88,7 @@ export default function TheatreListPage() {
                     onClick={() => navigate(`/admin/edit-theatre/${t._id}`)}
                     className="px-5 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-sm font-semibold shadow-md hover:shadow-xl transition transform hover:scale-105"
                   >
-                    ✏️ Edit
+                     Edit
                   </button>
 
 
@@ -99,7 +99,7 @@ export default function TheatreListPage() {
                     }}
                     className="px-5 py-2 rounded-full bg-red-500/90 text-white text-sm font-semibold shadow-md hover:bg-red-600 transition transform hover:scale-105"
                   >
-                    🗑 Delete
+                     Delete
                   </button>
 
 

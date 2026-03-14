@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import UserNavbar from "../components/UserNavbar";
 import { makePayment, resetPaymentState } from "./features/userSlice";
+import toast from "react-hot-toast";
 
 const PaymentPage = () => {
 
@@ -22,7 +23,7 @@ const PaymentPage = () => {
   };
   useEffect(() => {
     if (paymentSuccess) {
-      alert("Payment Successful 🎉");
+      toast.success("Payment Successful ");
       dispatch(resetPaymentState());
       navigate("/user/myBooking");
     }
@@ -60,7 +61,7 @@ const PaymentPage = () => {
             disabled={loading}
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl text-lg font-semibold transition"
           >
-            {loading ? "Processing..." : "Pay Now 💳"}
+            {loading ? "Processing..." : "Pay Now "}
           </button>
 
         </div>

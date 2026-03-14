@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchMovies, updateMovie } from "./features/adminSlice";
+import toast from "react-hot-toast";
 
 const EditMoviePage = () => {
   const { id } = useParams();
@@ -59,10 +60,10 @@ const EditMoviePage = () => {
     );
 
     if (result.meta.requestStatus === "fulfilled") {
-      alert("Movie Updated Successfully");
+      toast.success("Movie Updated Successfully");
       navigate("/admin/add-movie");
     } else {
-      alert("Update Failed");
+      toast.error("Update Failed");
     }
   };
 

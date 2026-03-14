@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api";
+import toast from "react-hot-toast";
 
 export function Login() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ export function Login() {
       );
 
       if (response.status === 200) {
-        alert(response.data.message);
+        toast.success(response.data.message);
         localStorage.clear();
         localStorage.setItem(
           "admin",
@@ -30,7 +31,7 @@ export function Login() {
         navigate("/admin/add-movie");
       }
     } catch (error) {
-      alert(error.response?.data?.message || error.message);
+      toast.error(error.response?.data?.message || error.message);
     }
   };
 
@@ -39,12 +40,7 @@ export function Login() {
 
       <div className="w-full max-w-md bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl p-8 sm:p-10">
 
-        {/* Logo */}
-        <div className="flex justify-center mb-6">
-          <div className="h-20 w-20 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
-            🎬
-          </div>
-        </div>
+       
 
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-2">
           Welcome Back

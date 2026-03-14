@@ -77,7 +77,7 @@ export default function EditShowPage() {
             <div className="bg-white shadow-2xl rounded-3xl p-10 w-full max-w-xl">
 
                 <h2 className="text-3xl font-bold mb-8 text-center bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                    ✏️ Edit Show
+                     Edit Show
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
