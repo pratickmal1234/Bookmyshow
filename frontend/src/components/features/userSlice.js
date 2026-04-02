@@ -19,6 +19,7 @@ const initialState = {
   // 🔥 FAVOURITE STATE
   favourites: [],
   favouriteLoading: false,
+  lastBookingId: null,
 
   totalPages: 1,
   currentPage: 1,
@@ -78,12 +79,39 @@ export const fetchSingleShow = createAsyncThunk(
 );
 
 // ✅ CREATE BOOKING
+
+// ✅ CREATE ORDER
+export const createOrder = createAsyncThunk(
+  "payment/createOrder",
+  async (bookingId, thunkAPI) => {
+    try {
+      const res = await api.post("/user/create-order", { bookingId });
+      return res.data.order;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(err.response?.data);
+    }
+  }
+);
+
+// ✅ VERIFY PAYMENT
+export const verifyPayment = createAsyncThunk(
+  "payment/verify",
+  async (payload, thunkAPI) => {
+    try {
+      const res = await api.post("/user/verify-payment", payload);
+      return res.data;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(err.response?.data);
+    }
+  }
+);
+
 export const createBooking = createAsyncThunk(
   "booking/create",
   async (bookingData, thunkAPI) => {
     try {
       const res = await api.post("/user/createBooking", bookingData);
-      return res.data.booking;
+      return res.data.bookingId;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data);
     }
@@ -199,10 +227,11 @@ const userSlice = createSlice({
       .addCase(createBooking.pending, (state) => {
         state.bookingLoading = true;
       })
-      .addCase(createBooking.fulfilled, (state) => {
-        state.bookingLoading = false;
-        state.bookingSuccess = true;
-      })
+     .addCase(createBooking.fulfilled, (state, action) => {
+  state.bookingLoading = false;
+  state.bookingSuccess = true;
+  state.lastBookingId = action.payload; // ✅ store bookingId
+})
       .addCase(createBooking.rejected, (state, action) => {
         state.bookingLoading = false;
         state.error = action.payload;
@@ -273,6 +302,15 @@ const userSlice = createSlice({
         state.favouriteLoading = false;
         state.error = action.payload;
       })
+      .addCase(createOrder.pending, (state) => {
+  state.loading = true;
+})
+.addCase(createOrder.fulfilled, (state) => {
+  state.loading = false;
+})
+.addCase(verifyPayment.fulfilled, (state) => {
+  state.paymentSuccess = true;
+})
 
 
 

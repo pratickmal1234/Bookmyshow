@@ -4,7 +4,7 @@ import { AddFavourite, forgotPassword, GetFavourite, GetProfile, login, Logout, 
 import { verifyUser } from "../middleware/verifyUser.js"
 import { verifyToken } from "../middleware/verifyToken.js"
 import { cancelBooking, createBooking, getMyBookings } from "../controller/user/booking.controller.js"
-import { getUserPayments, makePayment } from "../controller/user/paymentController.js"
+import { createRazorpayOrder, getUserPayments, verifyRazorpayPayment } from "../controller/user/paymentController.js"
 import {  getShows, getSingleShow } from "../controller/admin/show.controller.js"
 import { upload } from "../controller/multarControrller.js"
 const userRout=express.Router()
@@ -24,7 +24,6 @@ userRout.post("/forgotPassword", forgotPassword)
 userRout.post("/verifyOtp", verifyOtp)
 userRout.post("/resetPassword", resetPassword)
 
-
 userRout.post("/createBooking", verifyUser, createBooking);
 userRout.get("/getShow/:id", verifyUser, getSingleShow);
 
@@ -34,9 +33,11 @@ userRout.get("/getShow",verifyUser, getShows)
 userRout.delete("/cancel/:bookingId", verifyUser, cancelBooking);
 
 // ✅ PAYMENT
-userRout.post("/makePayment", verifyUser, makePayment);
+// userRout.post("/makePayment", verifyUser, makePayment);
 
 userRout.get("/myPayments", verifyUser, getUserPayments);
+userRout.post("/create-order",verifyUser, createRazorpayOrder);
+userRout.post("/verify-payment",verifyUser, verifyRazorpayPayment);
 userRout.post("/addFavourite/:showId",verifyUser,AddFavourite)
 userRout.get("/getFavourite",verifyUser,GetFavourite)
 

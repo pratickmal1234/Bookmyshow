@@ -33,12 +33,42 @@ const SeatSelection = () => {
     }
   };
 
-  const totalAmount =
-    selectedSeats.length * Number(show?.price || 0);
+  const totalAmount = selectedSeats.length * Number(show?.price || 0);
 
+  // const handleBooking = async () => {
+  //   if (selectedSeats.length === 0) {
+  //     return alert("Select at least 1 seat");
+  //   }
+
+  //   const result = await dispatch(
+  //     createBooking({
+  //       showId,
+  //       seats: selectedSeats,
+  //       totalAmount,
+  //     })
+  //   );
+
+  //   if (result.meta.requestStatus === "fulfilled") {
+  //     navigate(`/payment/${result.payload._id}`);
+  //   } else {
+  //     alert("Booking failed");
+  //   }
+  // };
   const handleBooking = async () => {
     if (selectedSeats.length === 0) {
       return alert("Select at least 1 seat");
+    }
+
+    const freshShow = await dispatch(fetchSingleShow(showId)).unwrap();
+    const latestBookedSeats = freshShow.bookedSeats;
+
+    const seatTaken = selectedSeats.some((seat) =>
+      latestBookedSeats.includes(seat)
+    );
+
+    if (seatTaken) {
+      alert("Some seats were just booked by another user. Please reselect.");
+      return;
     }
 
     const result = await dispatch(
@@ -50,7 +80,7 @@ const SeatSelection = () => {
     );
 
     if (result.meta.requestStatus === "fulfilled") {
-      navigate(`/payment/${result.payload._id}`);
+     navigate(`/payment/${result.payload}`);
     } else {
       alert("Booking failed");
     }
